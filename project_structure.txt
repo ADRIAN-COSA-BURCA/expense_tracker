@@ -1,0 +1,81 @@
+Folder PATH listing
+Volume serial number is C83B-88F7
+C:.
+¦   add_transaction.php
+¦   admin_panel.php
+¦   budgets.php
+¦   bulk_delete.php
+¦   categories.php
+¦   change_password.php
+¦   check_database.php
+¦   check_time.php
+¦   dashboard.php
+¦   delete_transaction.php
+¦   edit_transaction.php
+¦   export.php
+¦   export_transactions.php
+¦   forgot_password.php
+¦   import_transactions.php
+¦   index.php
+¦   login.php
+¦   login_history.php
+¦   logout.php
+¦   profile.php
+¦   project_structure.txt
+¦   register.php
+¦   reset_password.php
+¦   sample_transactions.csv
+¦   test_login_attempts.php
+¦   test_login_debug.php
+¦   transactions.php
+¦   verify_email.php
+¦   
++---admin
+¦   ¦   admin_activity_logs.php
+¦   ¦   admin_dashboard.php
+¦   ¦   admin_security_logs.php
+¦   ¦   admin_users.php
+¦   ¦   create_user.php
+¦   ¦   test_security_query.php
+¦   ¦   
+¦   +---css
+¦   ¦       admin.css
+¦   ¦       
+¦   +---includes
+¦           admin_header.php
+¦           
++---assets
+¦   +---images
++---classes
+¦       Admin.php
+¦       Category.php
+¦       CSRF.php
+¦       LoginAttempts.php
+¦       Transaction.php
+¦       User.php
+¦       UserManagement.php
+¦       
++---config
+¦       database.php
+¦       
++---css
+¦       dashboard.css
+¦       style.css
+¦       
++---includes
+¦       auth_check.php
+¦       footer.php
+¦       header.php
+¦       
++---js
+¦       chart.umd.js
+¦       chartmini.js
+¦       main.js
+¦       password-strength.js
+¦       
++---logs
+¦       activity_log_2026-02.txt
+¦       security_log_2026-02.txt
+¦       
++---uploads
+    +---receipts
