@@ -1,4 +1,3 @@
-
 services:
   db:
     image: mariadb:10.4
@@ -27,6 +26,7 @@ services:
       DB_NAME: expense_tracker_db
       DB_USER: expense_user
       DB_PASSWORD: expense_password
+      OPENAI_API_KEY: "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"
     depends_on:
       - db
 

@@ -339,6 +339,7 @@ body {
     display: flex;
     gap: 15px;
     margin-bottom: 30px;
+	margin-top: 30px;
     flex-wrap: wrap;
 }
 
@@ -1258,6 +1259,103 @@ body {
     border-color: #333;
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px #333;
 }
+
+
+.ai-insights-card-wrapper {
+    margin-top: 20px;
+}
+
+/* base card */
+.ai-insights-card {
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    border-left: 4px solid #6c63ff;
+    background: #ffffff;
+}
+
+/* POSITIVE: strong green */
+.ai-insights--positive .ai-insights-card {
+    border-left-color: #1b5e20;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 40%, #a5d6a7 100%);
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.45);
+}
+
+/* WARNING: strong orange */
+.ai-insights--warning .ai-insights-card {
+    border-left-color: #ef6c00;
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 40%, #ffcc80 100%);
+    box-shadow: 0 4px 16px rgba(255, 152, 0, 0.45);
+}
+
+/* DANGER: strong red */
+.ai-insights--danger .ai-insights-card {
+    border-left-color: #b71c1c;
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 40%, #ef9a9a 100%);
+    box-shadow: 0 4px 16px rgba(244, 67, 54, 0.55);
+}
+
+/* make summary text match mood a bit */
+.ai-insights--positive .ai-summary {
+    color: #1b5e20;
+}
+.ai-insights--warning .ai-summary {
+    color: #ef6c00;
+}
+.ai-insights--danger .ai-summary {
+    color: #b71c1c;
+}
+
+.ai-insights--danger .ai-insights-list li::before {
+    content: "⚠ ";
+}
+
+.ai-insights-card-wrapper {
+    margin-top: 20px;
+    margin-bottom: 20px; /* add this */
+}
+
+/* badge */
+.ai-badge {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ai-badge--positive {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.ai-badge--warning {
+    background: #ffe0b2;
+    color: #ef6c00;
+}
+
+.ai-badge--danger {
+    background: #ffcdd2;
+    color: #c62828;
+}
+
+/* text */
+.ai-summary {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.ai-insights-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+.ai-insights-list li {
+    margin-bottom: 4px;
+}
+
+
 
 /* ============================================
    TABLET (768px and below)

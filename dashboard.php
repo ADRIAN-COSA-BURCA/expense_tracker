@@ -1,9 +1,10 @@
 <?php
 session_start();
-require_once 'includes/auth_check.php';
-require_once 'config/database.php';
-require_once 'classes/Transaction.php';
-require_once 'classes/Category.php';
+require_once __DIR__ . '/includes/auth_check.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/classes/Transaction.php';
+require_once __DIR__ . '/classes/Category.php';
+require_once __DIR__ . '/classes/AiInsights.php';
 
 $database = new Database();
 $db = $database->getConnection();
@@ -13,6 +14,10 @@ $category = new Category($db);
 
 
 $user_id = $_SESSION['user_id'];
+
+require_once 'classes/AiInsights.php';
+
+$aiInsightsData = null;
 
 // ============================================
 // DATE RANGE FILTER HANDLING
@@ -452,6 +457,95 @@ $avg_daily_spending = $total_expenses / $days_in_period;
 $savings_rate = 0;
 if ($total_income > 0) {
     $savings_rate = (($total_income - $total_expenses) / $total_income) * 100;
+}
+
+
+// ============================================
+// AI INSIGHTS METRICS PREPARATION
+// ============================================
+
+// Build a simple per-category array for the current period (expense totals only)
+$categoryTotals = [];
+
+$category_spending_query = "
+    SELECT 
+        c.category_name,
+        COALESCE(SUM(t.amount), 0) AS total
+    FROM categories c
+    LEFT JOIN transactions t 
+        ON c.category_id = t.category_id
+        AND t.user_id = :user_id
+        AND t.transaction_type = 'expense'
+        AND t.transaction_date BETWEEN :start_date AND :end_date
+    GROUP BY c.category_id, c.category_name
+    HAVING total > 0
+    ORDER BY total DESC
+";
+
+$cat_stmt = $db->prepare($category_spending_query);
+$cat_stmt->execute([
+    ':user_id'    => $user_id,
+    ':start_date' => $start_date,
+    ':end_date'   => $end_date,
+]);
+
+while ($row = $cat_stmt->fetch(PDO::FETCH_ASSOC)) {
+    $categoryTotals[$row['category_name']] = (float) $row['total'];
+}
+
+// Optional: simple budget summary for AI (only active budgets for the same month/year as the period start)
+$budgetsSummary = [];
+
+$ai_budget_query = "
+    SELECT 
+        b.budget_amount,
+        b.spent_amount,
+        c.category_name
+    FROM budgets b
+    INNER JOIN categories c ON b.category_id = c.category_id
+    WHERE b.user_id = :user_id
+      AND b.is_active = 1
+      AND b.month = :month
+      AND b.year = :year
+";
+
+$ai_budget_stmt = $db->prepare($ai_budget_query);
+$ai_budget_stmt->execute([
+    ':user_id' => $user_id,
+    ':month'   => (int)date('n', strtotime($start_date)),
+    ':year'    => (int)date('Y', strtotime($start_date)),
+]);
+
+while ($b = $ai_budget_stmt->fetch(PDO::FETCH_ASSOC)) {
+    $budgetsSummary[] = [
+        'category' => $b['category_name'],
+        'budget'   => (float)$b['budget_amount'],
+        'spent'    => (float)$b['spent_amount'],
+    ];
+}
+
+// Prepare metrics for AI (extra fields for more personalised insights)
+$metrics = [
+    'period_label'      => $period_label,
+    'total_income'      => $total_income ?? 0.0,
+    'total_expenses'    => $total_expenses ?? 0.0,
+    'net_balance'       => $balance ?? 0.0,
+    'transaction_count' => $period_transaction_count ?? 0,
+    'savings_rate'      => $savings_rate ?? 0.0,
+    'avg_daily_spend'   => $avg_daily_spending ?? 0.0,
+    'expense_change'    => $expense_change ?? 0.0,
+    'income_change'     => $income_change ?? 0.0,
+    'largest_expense'   => $largest_expense,   // may be null
+    'categories'        => $categoryTotals,
+    'budgets'           => $budgetsSummary,
+];
+
+try {
+    $ai = new AiInsights();
+    $aiInsightsData = $ai->generateDashboardInsights($metrics);
+} catch (Throwable $e) {
+    error_log('AI insights error: ' . $e->getMessage());
+    $aiInsightsData = null;
 }
 
 ?>
@@ -1203,6 +1297,69 @@ function toggleCustomDates() {
 </a>
 
         </div>
+		
+		
+		<!-- AI Insights Card -->
+<?php
+// Decide mood class based on balance and savings rate
+$aiMoodClass = 'ai-insights--neutral';
+if ($balance > 0 && $savings_rate >= 20) {
+    $aiMoodClass = 'ai-insights--positive';
+} elseif ($balance < 0 || $savings_rate < 0) {
+    $aiMoodClass = 'ai-insights--danger';
+} elseif ($savings_rate < 10) {
+    $aiMoodClass = 'ai-insights--warning';
+}
+?>
+
+<!-- AI Insights Card -->
+<div style="margin-bottom: 20px;">
+<div class="ai-insights-card-wrapper <?php echo $aiMoodClass; ?>">
+    <?php if ($aiInsightsData): ?>
+        <div class="card ai-insights-card">
+            <div class="card-header">
+                <h3>🧠 AI Financial Insights</h3>
+                <?php if ($aiMoodClass === 'ai-insights--danger'): ?>
+                    <span class="ai-badge ai-badge--danger">Overspending alert</span>
+                <?php elseif ($aiMoodClass === 'ai-insights--warning'): ?>
+                    <span class="ai-badge ai-badge--warning">Room for improvement</span>
+                <?php elseif ($aiMoodClass === 'ai-insights--positive'): ?>
+                    <span class="ai-badge ai-badge--positive">Excellent progress</span>
+                <?php endif; ?>
+            </div>
+            <div class="card-body">
+                <?php if (!empty($aiInsightsData['summary'])): ?>
+                    <p class="ai-summary">
+                        <strong><?php echo htmlspecialchars($aiInsightsData['summary']); ?></strong>
+                    </p>
+                <?php endif; ?>
+                <?php if (!empty($aiInsightsData['bullets'])): ?>
+                    <ul class="ai-insights-list">
+                        <?php foreach ($aiInsightsData['bullets'] as $bullet): ?>
+                            <li><?php echo htmlspecialchars($bullet); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php else: ?>
+                    <p class="text-muted">
+                        AI did not return detailed suggestions for this period. Try changing the date range or adding more transactions.
+                    </p>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php else: ?>
+        <div class="card ai-insights-card ai-insights-card--empty">
+            <div class="card-header">
+                <h3>🧠 AI Financial Insights</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    AI insights will appear here once there is enough data and the AI service is available.
+                </p>
+            </div>
+        </div>
+    <?php endif; ?>
+</div>
+</div>
         
         <!-- Quick Actions -->
         <div class="quick-actions">
