@@ -8,8 +8,8 @@
 // =============================================
 // Change these credentials before deployment!
 
-define('SUPER_ADMIN_EMAIL', 'superadmin@system.local');
-define('SUPER_ADMIN_PASSWORD', 'SuperSecure2026!');
+define('SUPER_ADMIN_EMAIL', getenv('SUPER_ADMIN_EMAIL') ?: '');
+define('SUPER_ADMIN_PASSWORD', getenv('SUPER_ADMIN_PASSWORD') ?: '');
 define('SUPER_ADMIN_NAME', 'Super Administrator');
 define('SUPER_ADMIN_ID', 0); // Special ID (0 = not in database)
 
@@ -17,7 +17,7 @@ define('SUPER_ADMIN_ID', 0); // Special ID (0 = not in database)
 // SYSTEM SETTINGS
 // =============================================
 
-define('ALLOW_PUBLIC_REGISTRATION', false);
+define('ALLOW_PUBLIC_REGISTRATION', true);
 
 define('SESSION_TIMEOUT', 1800);        // 30 minutes for regular users
 define('ADMIN_SESSION_TIMEOUT', 900);   // 15 minutes for admin panel

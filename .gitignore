@@ -1,0 +1,31 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Docker
+docker-compose.override.yml
+
+# Logs and uploads
+logs/
+uploads/
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Composer / PHP dependencies
+vendor/
+
+# Node dependencies
+node_modules/
+
+# Database dumps
+*.sql.gz
+*.dump

@@ -4,10 +4,10 @@ services:
     container_name: expense_tracker_db
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: expense_tracker_db
-      MYSQL_USER: expense_user
-      MYSQL_PASSWORD: expense_password
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
       - "3307:3306"
     volumes:
@@ -23,10 +23,16 @@ services:
     environment:
       DB_HOST: db
       DB_PORT: "3306"
-      DB_NAME: expense_tracker_db
-      DB_USER: expense_user
-      DB_PASSWORD: expense_password
-      OPENAI_API_KEY: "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"
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+
+      SUPER_ADMIN_EMAIL: ${SUPER_ADMIN_EMAIL}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD}
+      SUPER_ADMIN_NAME: ${SUPER_ADMIN_NAME}
+      SUPER_ADMIN_ID: ${SUPER_ADMIN_ID}
+
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
     depends_on:
       - db
 
