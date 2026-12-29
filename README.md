@@ -17,8 +17,6 @@ to generate financial insights that help users understand and improve their spen
 
 ## Project structure: how the codebase is organised
 
-Your root structure is a classic “flat pages + shared classes” PHP app, with a separate admin area and shared libraries.
-
 - **Root PHP endpoints** (user-facing flows):
     - Authentication \& account: `login.php`, `register.php`, `logout.php`, `forgot_password.php`, `recover_account.php`, `verify_email.php`, `change_password.php`, `reset_password.php`, `set_new_password.php`, `profile.php`.[^1_1]
     - Finance features: `dashboard.php`, `transactions.php`, `add_transaction.php`, `edit_transaction.php`, `delete_transaction.php`, `budgets.php`, `categories.php`, `import_transactions.php`, `export_transactions.php`, `export.php`, `bulk_delete.php`.[^1_1]
@@ -130,8 +128,6 @@ This design tightly connects security events with user actions while maintaining
 
 
 ## Project evolution: milestones and changes
-
-Your documentation shows a clear incremental evolution:
 
 **Milestone 1 
  - Core app with authentication, transaction/category/budget CRUD, security basics (CSRF, login attempts, lockout, logging), and a simple dashboard.
