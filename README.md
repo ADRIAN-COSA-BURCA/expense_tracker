@@ -129,29 +129,28 @@ This design tightly connects security events with user actions while maintaining
 
 ## Project evolution: milestones and changes
 
-**Milestone 1 
+Milestone 1 
  - Core app with authentication, transaction/category/budget CRUD, security basics (CSRF, login attempts, lockout, logging), and a simple dashboard.
-**Milestone 2 
+Milestone 2 
  -USER PANEL
-**Milestone 3
+Milestone 3
  - Admin panel introduced with security logs, activity logs, user management, and improved login counter logic (moved counters into `users` table, preserved `loginattempts` history).[^1_1][^1_2]
  - Responsive admin layout and CSV export for security/activity logs.
-**Milestone 4
+Milestone 4
 - Charts: spending breakdown, income vs expense trends, daily balance line chart.
-**Milestone 5 
+Milestone 5 
  CSV import/export for transactions.
-**Milestone 6 
+Milestone 6 
 - Year-over-year analytics, advanced dashboard stats, improved budgets with forecasts, and deeper mobile responsiveness.
-**Milestone 7
+Milestone 7
  -Database extended with recurring expenses, savings goals, and more realistic transactions to feed analytics.
-**Milestone 8
+Milestone 8
 - local Docker IMPLEMENTED
-**Milestone 9
+Milestone 9
 - GITHUB IMPLEMENTED
-**Milestone 10 
+Milestone 10 
 -AI INSIGHTS CARD IMPLEMENTED
     
-***
 
 
 
